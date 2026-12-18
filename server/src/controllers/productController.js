@@ -1,4 +1,3 @@
-
 const Product = require("../models/Product");
 
 // ADD PRODUCT
@@ -13,7 +12,7 @@ exports.createProduct = async (req, res) => {
   } catch (error) {
     res.status(error.code === 11000 ? 409 : 400).json({
       message: error.code === 11000
-        ? "SKU already exists"
+        ? "Duplicate product entry"
         : error.message
     });
   }
@@ -33,7 +32,7 @@ exports.getProducts = async (req, res) => {
     if (search) {
       filter.$or = [
         { name: { $regex: search, $options: "i" } },
-        { sku: { $regex: search, $options: "i" } }
+        { category: { $regex: search, $options: "i" } }
       ];
     }
 
