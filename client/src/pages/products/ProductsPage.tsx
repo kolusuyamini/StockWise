@@ -76,12 +76,8 @@ const ProductsPage = () => {
     setError("");
     setSubmitting(true);
     try {
-      const generatedSku = `SW-${Date.now().toString().slice(-6)}`;
-
       const payload = {
         name: name.trim(),
-        SKU: generatedSku,
-        sku: generatedSku,
         category: category.trim(),
         costPrice: Number(costPrice || 0),
         price: Number(sellingPrice || 0),
