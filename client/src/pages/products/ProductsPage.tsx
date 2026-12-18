@@ -78,16 +78,18 @@ const ProductsPage = () => {
     try {
       const generatedSku = `SW-${Date.now().toString().slice(-6)}`;
 
-      await createProduct({
+      const payload = {
         name: name.trim(),
-        sku: generatedSku,
         SKU: generatedSku,
+        sku: generatedSku,
         category: category.trim(),
         costPrice: Number(costPrice || 0),
         price: Number(sellingPrice || 0),
         stock: Number(stock || 0),
         minStock: 0,
-      });
+      };
+
+      await createProduct(payload as Parameters<typeof createProduct>[0]);
 
       setName("");
       setCategory("");
