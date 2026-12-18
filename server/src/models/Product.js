@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
@@ -6,14 +5,6 @@ const productSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true
-    },
-
-    sku: {
-      type: String,
-      required: true,
-      unique: true,
-      uppercase: true,
       trim: true
     },
 
@@ -70,7 +61,7 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-productSchema.index({ name: "text", sku: "text" });
+productSchema.index({ name: "text" });
 productSchema.index({ category: 1 });
 
 module.exports = mongoose.model("Product", productSchema);
