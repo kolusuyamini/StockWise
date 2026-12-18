@@ -55,7 +55,6 @@ const ProductsPage = () => {
     value: string,
     setter: (val: string) => void
   ) => {
-    // Allows only digits and optional decimal point for clean typing
     if (/^\d*\.?\d*$/.test(value)) {
       setter(value);
     }
@@ -65,7 +64,6 @@ const ProductsPage = () => {
     value: string,
     setter: (val: string) => void
   ) => {
-    // Allows only whole numbers for stock count
     if (/^\d*$/.test(value)) {
       setter(value);
     }
@@ -78,12 +76,12 @@ const ProductsPage = () => {
     setError("");
     setSubmitting(true);
     try {
-      // Auto-generates a silent SKU in the background in case the backend requires it
-      const autoSku = `SW-${Date.now().toString().slice(-6)}`;
+      const generatedSku = `SW-${Date.now().toString().slice(-6)}`;
 
       await createProduct({
         name: name.trim(),
-        SKU: autoSku,
+        sku: generatedSku,
+        SKU: generatedSku,
         category: category.trim(),
         costPrice: Number(costPrice || 0),
         price: Number(sellingPrice || 0),
@@ -119,7 +117,6 @@ const ProductsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header Row */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <PageHeader
           title="Products"
@@ -141,14 +138,12 @@ const ProductsPage = () => {
         )}
       </div>
 
-      {/* Error Alert */}
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
-      {/* Add Product Form Card */}
       {canManageProducts && showForm && (
         <form
           onSubmit={handleCreateProduct}
@@ -258,7 +253,6 @@ const ProductsPage = () => {
         </form>
       )}
 
-      {/* Products Table Card */}
       <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
